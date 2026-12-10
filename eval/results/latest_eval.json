@@ -1,0 +1,825 @@
+{
+  "config": {
+    "dataset": "/home/mouad/projects/rag-study-assistant/eval/dataset.json",
+    "source_pdf": "data/cloud_course.pdf",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "chunk_size": 500,
+    "chunk_overlap": 50,
+    "top_k": 5,
+    "indexed_chunks": 270,
+    "index_time_ms": 4396.03,
+    "with_generation": false
+  },
+  "retrieval_summary": {
+    "overall": {
+      "count": 20,
+      "hit@1": 0.55,
+      "recall@1": 0.55,
+      "ndcg@1": 0.55,
+      "hit@3": 0.7,
+      "recall@3": 0.7,
+      "ndcg@3": 0.6315,
+      "hit@5": 0.75,
+      "recall@5": 0.75,
+      "ndcg@5": 0.6509,
+      "mrr": 0.6183,
+      "avg_latency_ms": 11.25
+    },
+    "by_language": {
+      "en": {
+        "count": 5,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 9.59
+      },
+      "fr": {
+        "count": 15,
+        "hit@1": 0.4,
+        "recall@1": 0.4,
+        "ndcg@1": 0.4,
+        "hit@3": 0.6,
+        "recall@3": 0.6,
+        "ndcg@3": 0.5087,
+        "hit@5": 0.6667,
+        "recall@5": 0.6667,
+        "ndcg@5": 0.5345,
+        "mrr": 0.4911,
+        "avg_latency_ms": 11.8
+      }
+    },
+    "by_category": {
+      "cloud": {
+        "count": 5,
+        "hit@1": 0.8,
+        "recall@1": 0.8,
+        "ndcg@1": 0.8,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.9,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9,
+        "mrr": 0.8667,
+        "avg_latency_ms": 10.23
+      },
+      "containers": {
+        "count": 3,
+        "hit@1": 0.6667,
+        "recall@1": 0.6667,
+        "ndcg@1": 0.6667,
+        "hit@3": 0.6667,
+        "recall@3": 0.6667,
+        "ndcg@3": 0.6667,
+        "hit@5": 0.6667,
+        "recall@5": 0.6667,
+        "ndcg@5": 0.6667,
+        "mrr": 0.6667,
+        "avg_latency_ms": 11.56
+      },
+      "migration": {
+        "count": 3,
+        "hit@1": 0.3333,
+        "recall@1": 0.3333,
+        "ndcg@1": 0.3333,
+        "hit@3": 0.3333,
+        "recall@3": 0.3333,
+        "ndcg@3": 0.3333,
+        "hit@5": 0.6667,
+        "recall@5": 0.6667,
+        "ndcg@5": 0.4623,
+        "mrr": 0.4,
+        "avg_latency_ms": 9.88
+      },
+      "network_storage": {
+        "count": 2,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 0.5,
+        "recall@3": 0.5,
+        "ndcg@3": 0.3155,
+        "hit@5": 0.5,
+        "recall@5": 0.5,
+        "ndcg@5": 0.3155,
+        "mrr": 0.25,
+        "avg_latency_ms": 10.62
+      },
+      "virtualization": {
+        "count": 7,
+        "hit@1": 0.5714,
+        "recall@1": 0.5714,
+        "ndcg@1": 0.5714,
+        "hit@3": 0.7143,
+        "recall@3": 0.7143,
+        "ndcg@3": 0.6429,
+        "hit@5": 0.7143,
+        "recall@5": 0.7143,
+        "ndcg@5": 0.6429,
+        "mrr": 0.619,
+        "avg_latency_ms": 12.6
+      }
+    }
+  },
+  "generation_summary": null,
+  "cases": [
+    {
+      "id": "virt_01",
+      "category": "virtualization",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quelle est la définition officielle de la virtualisation dans le cours ?",
+      "expected_pages": [
+        7
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          7,
+          101,
+          97,
+          86,
+          65
+        ],
+        "latency_ms": 21.22,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "virt_02",
+      "category": "virtualization",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quels sont les avantages du cloisonnement (isolation) entre machines virtuelles ?",
+      "expected_pages": [
+        10
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          10,
+          93,
+          13,
+          7,
+          27
+        ],
+        "latency_ms": 12.57,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "virt_03",
+      "category": "virtualization",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quelle est la différence entre un hyperviseur de type 1 et un hyperviseur de type 2 ?",
+      "expected_pages": [
+        17,
+        19
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          85,
+          86,
+          86,
+          93,
+          85
+        ],
+        "latency_ms": 11.44,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 0.0,
+        "recall@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "id": "virt_04",
+      "category": "virtualization",
+      "language": "fr",
+      "answerable": true,
+      "question": "Comment fonctionne la para-virtualisation et comment communique l'OS invité avec l'hyperviseur ?",
+      "expected_pages": [
+        23
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          86,
+          85,
+          23,
+          101,
+          89
+        ],
+        "latency_ms": 9.98,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.5,
+        "mrr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "virt_05",
+      "category": "virtualization",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quels sont les trois modes de virtualisation supportés par Xen ?",
+      "expected_pages": [
+        28
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          97,
+          89,
+          101,
+          86,
+          85
+        ],
+        "latency_ms": 11.85,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 0.0,
+        "recall@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "id": "virt_06",
+      "category": "virtualization",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quels outils permettent de gérer KVM et quelle est sa limitation avec VirtualBox ?",
+      "expected_pages": [
+        29
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          29,
+          97,
+          57,
+          101,
+          22
+        ],
+        "latency_ms": 11.8,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "cont_01",
+      "category": "containers",
+      "language": "fr",
+      "answerable": true,
+      "question": "Comment OpenVZ assure-t-il l'isolation et la gestion des quotas de ressources ?",
+      "expected_pages": [
+        37
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          37,
+          182,
+          13,
+          96,
+          95
+        ],
+        "latency_ms": 13.26,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "net_01",
+      "category": "network_storage",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quelle est la différence entre le mode réseau Bridged et le mode NAT pour une machine virtuelle ?",
+      "expected_pages": [
+        52
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          51,
+          52,
+          27,
+          43,
+          54
+        ],
+        "latency_ms": 10.64,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.6309297535714575,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "stor_01",
+      "category": "network_storage",
+      "language": "fr",
+      "answerable": true,
+      "question": "À quel niveau fonctionne un NAS et quelle est sa principale limite ?",
+      "expected_pages": [
+        67
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          172,
+          180,
+          167,
+          183,
+          184
+        ],
+        "latency_ms": 10.59,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 0.0,
+        "recall@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "id": "cont_02",
+      "category": "containers",
+      "language": "fr",
+      "answerable": true,
+      "question": "Compare le temps de démarrage et l'empreinte mémoire entre une VM et un conteneur selon le cours.",
+      "expected_pages": [
+        82
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          26,
+          53,
+          116,
+          116,
+          57
+        ],
+        "latency_ms": 10.66,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 0.0,
+        "recall@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "id": "mig_01",
+      "category": "migration",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quels outils sont cités pour effectuer une migration P2V (Physical to Virtual) ?",
+      "expected_pages": [
+        109
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          110,
+          108,
+          126,
+          125,
+          109
+        ],
+        "latency_ms": 9.64,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 0.0,
+        "recall@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.38685280723454163,
+        "mrr": 0.2
+      }
+    },
+    {
+      "id": "mig_02",
+      "category": "migration",
+      "language": "fr",
+      "answerable": true,
+      "question": "Qu'est-ce que la migration V2P et quels problèmes potentiels peut-elle poser ?",
+      "expected_pages": [
+        112
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          126,
+          125,
+          116,
+          118,
+          129
+        ],
+        "latency_ms": 10.92,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 0.0,
+        "recall@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "id": "cloud_01",
+      "category": "cloud",
+      "language": "fr",
+      "answerable": true,
+      "question": "Qu'est-ce qu'un cloud communautaire et à qui est-il destiné ?",
+      "expected_pages": [
+        160
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          160,
+          184,
+          182,
+          145,
+          159
+        ],
+        "latency_ms": 9.97,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "cloud_02",
+      "category": "cloud",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quels sont les exemples de services IaaS chez AWS, Google Cloud et Azure mentionnés dans le cours ?",
+      "expected_pages": [
+        166
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          170,
+          145,
+          166,
+          168,
+          157
+        ],
+        "latency_ms": 11.63,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.5,
+        "mrr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "cloud_03",
+      "category": "cloud",
+      "language": "fr",
+      "answerable": true,
+      "question": "Qu'est-ce que l'enfermement propriétaire (vendor lock-in) dans le cloud computing ?",
+      "expected_pages": [
+        182
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          182,
+          145,
+          141,
+          149,
+          142
+        ],
+        "latency_ms": 10.77,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "en_01",
+      "category": "virtualization",
+      "language": "en",
+      "answerable": true,
+      "question": "What CPU hardware extensions does KVM require and what type of hypervisor does it turn Linux into?",
+      "expected_pages": [
+        29
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          29,
+          22,
+          8,
+          30,
+          31
+        ],
+        "latency_ms": 9.35,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "en_02",
+      "category": "containers",
+      "language": "en",
+      "answerable": true,
+      "question": "What is the role of Linux cgroups in containerization and which kernel version introduced cgroups v2 unified hierarchy?",
+      "expected_pages": [
+        76
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          76,
+          78,
+          75,
+          38,
+          79
+        ],
+        "latency_ms": 10.76,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "en_03",
+      "category": "migration",
+      "language": "en",
+      "answerable": true,
+      "question": "How does live migration help with fault tolerance and planned maintenance?",
+      "expected_pages": [
+        118
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          118,
+          117,
+          114,
+          130,
+          124
+        ],
+        "latency_ms": 9.09,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "en_04",
+      "category": "cloud",
+      "language": "en",
+      "answerable": true,
+      "question": "What are the main public cloud providers listed in the course?",
+      "expected_pages": [
+        157
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          157,
+          175,
+          185,
+          156,
+          178
+        ],
+        "latency_ms": 9.07,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "en_05",
+      "category": "cloud",
+      "language": "en",
+      "answerable": true,
+      "question": "In the SaaS model, who manages software updates and maintenance?",
+      "expected_pages": [
+        169
+      ],
+      "retrieval": {
+        "retrieved_pages": [
+          169,
+          163,
+          170,
+          166,
+          35
+        ],
+        "latency_ms": 9.7,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "oos_01",
+      "category": "out_of_scope",
+      "language": "fr",
+      "answerable": false,
+      "question": "Quel est le tarif exact par heure d'une instance GPU NVIDIA H100 sur AWS en 2026 ?",
+      "expected_pages": [],
+      "retrieval": {
+        "retrieved_pages": [
+          184,
+          194,
+          145,
+          183,
+          196
+        ],
+        "latency_ms": 19.06
+      }
+    },
+    {
+      "id": "oos_02",
+      "category": "out_of_scope",
+      "language": "fr",
+      "answerable": false,
+      "question": "Comment configurer un pipeline CI/CD avec GitHub Actions pour déployer une application Django ?",
+      "expected_pages": [],
+      "retrieval": {
+        "retrieved_pages": [
+          14,
+          5,
+          167,
+          56,
+          190
+        ],
+        "latency_ms": 9.66
+      }
+    },
+    {
+      "id": "oos_03",
+      "category": "out_of_scope",
+      "language": "fr",
+      "answerable": false,
+      "question": "Quelle est la formule mathématique de la rétropropagation du gradient dans un réseau de neurones ?",
+      "expected_pages": [],
+      "retrieval": {
+        "retrieved_pages": [
+          27,
+          112,
+          44,
+          43,
+          93
+        ],
+        "latency_ms": 10.67
+      }
+    },
+    {
+      "id": "oos_04",
+      "category": "out_of_scope",
+      "language": "en",
+      "answerable": false,
+      "question": "How do you write a Helm chart values.yaml file for an Apache Kafka cluster?",
+      "expected_pages": [],
+      "retrieval": {
+        "retrieved_pages": [
+          79,
+          84,
+          79,
+          152,
+          163
+        ],
+        "latency_ms": 10.09
+      }
+    },
+    {
+      "id": "oos_05",
+      "category": "out_of_scope",
+      "language": "en",
+      "answerable": false,
+      "question": "What is the default timeout limit for AWS Lambda functions?",
+      "expected_pages": [],
+      "retrieval": {
+        "retrieved_pages": [
+          73,
+          152,
+          23,
+          172,
+          170
+        ],
+        "latency_ms": 9.07
+      }
+    }
+  ]
+}

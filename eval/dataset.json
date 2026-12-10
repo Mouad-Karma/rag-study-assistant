@@ -1,0 +1,234 @@
+{
+  "metadata": {
+    "source_pdf": "data/cloud_course.pdf",
+    "description": "Golden evaluation dataset for RAG Study Assistant covering virtualization, containers, networking/storage, migration, cloud computing, cross-lingual queries, and unanswerable out-of-scope queries.",
+    "version": "1.0"
+  },
+  "cases": [
+    {
+      "id": "virt_01",
+      "category": "virtualization",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quelle est la définition officielle de la virtualisation dans le cours ?",
+      "expected_pages": [7],
+      "reference_answer": "La virtualisation est une technique permettant d'exécuter plusieurs systèmes d'exploitation sur une seule machine physique (et de découpler l'architecture logique de l'infrastructure physique)."
+    },
+    {
+      "id": "virt_02",
+      "category": "virtualization",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quels sont les avantages du cloisonnement (isolation) entre machines virtuelles ?",
+      "expected_pages": [10],
+      "reference_answer": "Le cloisonnement apporte la sécurité (panne ou attaque limitée à une VM), la performance (pas de compétition pour les ressources critiques) et la stabilité (redémarrage d'une VM sans affecter les autres)."
+    },
+    {
+      "id": "virt_03",
+      "category": "virtualization",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quelle est la différence entre un hyperviseur de type 1 et un hyperviseur de type 2 ?",
+      "expected_pages": [17, 19],
+      "reference_answer": "Un hyperviseur de type 1 (natif/bare metal) s'installe directement sur le matériel physique sans OS hôte intermédiaire pour des performances optimales, tandis qu'un hyperviseur de type 2 (hébergé) s'installe comme une application sur un OS hôte existant, ce qui réduit les performances (10-20% d'overhead)."
+    },
+    {
+      "id": "virt_04",
+      "category": "virtualization",
+      "language": "fr",
+      "answerable": true,
+      "question": "Comment fonctionne la para-virtualisation et comment communique l'OS invité avec l'hyperviseur ?",
+      "expected_pages": [23],
+      "reference_answer": "Dans la para-virtualisation, l'OS invité est conscient d'être virtualisé et son noyau est modifié ; les appels systèmes critiques sont remplacés et la communication avec l'hyperviseur se fait via des hypercalls avec partage de mémoire."
+    },
+    {
+      "id": "virt_05",
+      "category": "virtualization",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quels sont les trois modes de virtualisation supportés par Xen ?",
+      "expected_pages": [28],
+      "reference_answer": "Xen supporte trois modes : Paravirtualisation (PV), Hardware Virtual Machine (HVM) pour la virtualisation complète avec extensions CPU, et PVH (hybride)."
+    },
+    {
+      "id": "virt_06",
+      "category": "virtualization",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quels outils permettent de gérer KVM et quelle est sa limitation avec VirtualBox ?",
+      "expected_pages": [29],
+      "reference_answer": "KVM se gère avec virt-manager, virsh, libvirt et oVirt. Sa limitation importante est qu'il entre en conflit avec VirtualBox : ils ne peuvent pas fonctionner simultanément sur le même hôte."
+    },
+    {
+      "id": "cont_01",
+      "category": "containers",
+      "language": "fr",
+      "answerable": true,
+      "question": "Comment OpenVZ assure-t-il l'isolation et la gestion des quotas de ressources ?",
+      "expected_pages": [37],
+      "reference_answer": "OpenVZ partage le noyau Linux hôte et utilise UBC (User Beancounters) pour les quotas de ressources, VFS pour l'isolation des fichiers, NET pour le réseau et les espaces de noms PID, IPC et UTS."
+    },
+    {
+      "id": "net_01",
+      "category": "network_storage",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quelle est la différence entre le mode réseau Bridged et le mode NAT pour une machine virtuelle ?",
+      "expected_pages": [52],
+      "reference_answer": "En mode NAT, la VM partage l'IP de l'hôte qui joue le rôle de routeur NAT (elle accède à Internet mais n'est pas directement accessible). En mode Bridged, la VM possède sa propre IP sur le réseau physique et communique directement avec le réseau local."
+    },
+    {
+      "id": "stor_01",
+      "category": "network_storage",
+      "language": "fr",
+      "answerable": true,
+      "question": "À quel niveau fonctionne un NAS et quelle est sa principale limite ?",
+      "expected_pages": [67],
+      "reference_answer": "Le NAS (Network Attached Storage) fonctionne au niveau fichier. Son avantage est la simplicité d'administration, mais sa limite est le metadata overhead."
+    },
+    {
+      "id": "cont_02",
+      "category": "containers",
+      "language": "fr",
+      "answerable": true,
+      "question": "Compare le temps de démarrage et l'empreinte mémoire entre une VM et un conteneur selon le cours.",
+      "expected_pages": [82],
+      "reference_answer": "Une VM a une empreinte mémoire de 100-500 MB et un temps de démarrage de 30-60 s, contre 5-50 MB et 0.1-1 s pour un conteneur."
+    },
+    {
+      "id": "mig_01",
+      "category": "migration",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quels outils sont cités pour effectuer une migration P2V (Physical to Virtual) ?",
+      "expected_pages": [109],
+      "reference_answer": "Les outils cités pour la migration P2V sont VMware vCenter Converter, Microsoft Virtual Machine Converter, StarWind V2V Converter et Acronis Cyber Backup."
+    },
+    {
+      "id": "mig_02",
+      "category": "migration",
+      "language": "fr",
+      "answerable": true,
+      "question": "Qu'est-ce que la migration V2P et quels problèmes potentiels peut-elle poser ?",
+      "expected_pages": [112],
+      "reference_answer": "La migration V2P (Virtual to Physical) convertit une VM en machine physique. Ses problèmes potentiels sont l'incompatibilité des pilotes (ex. cartes réseau non reconnues) et la complexité de reconfiguration des périphériques."
+    },
+    {
+      "id": "cloud_01",
+      "category": "cloud",
+      "language": "fr",
+      "answerable": true,
+      "question": "Qu'est-ce qu'un cloud communautaire et à qui est-il destiné ?",
+      "expected_pages": [160],
+      "reference_answer": "Un cloud communautaire est utilisé par plusieurs organisations partageant des besoins communs (ex. communauté professionnelle, partenaires ou institutions étatiques) qui fédèrent leurs efforts pour héberger et gérer une application métier commune."
+    },
+    {
+      "id": "cloud_02",
+      "category": "cloud",
+      "language": "fr",
+      "answerable": true,
+      "question": "Quels sont les exemples de services IaaS chez AWS, Google Cloud et Azure mentionnés dans le cours ?",
+      "expected_pages": [166],
+      "reference_answer": "Les exemples IaaS mentionnés sont Elastic Compute Cloud (EC2) chez AWS, Compute Engine chez Google Cloud et Virtual Machine chez Azure."
+    },
+    {
+      "id": "cloud_03",
+      "category": "cloud",
+      "language": "fr",
+      "answerable": true,
+      "question": "Qu'est-ce que l'enfermement propriétaire (vendor lock-in) dans le cloud computing ?",
+      "expected_pages": [182],
+      "reference_answer": "L'enfermement propriétaire (vendor lock-in) survient lorsque le client ne peut pas facilement exporter ses données ou quitter son prestataire cloud (réversibilité et coûts de sortie), se retrouvant piégé en cas de hausse de prix ou de changement de contrat."
+    },
+    {
+      "id": "en_01",
+      "category": "virtualization",
+      "language": "en",
+      "answerable": true,
+      "question": "What CPU hardware extensions does KVM require and what type of hypervisor does it turn Linux into?",
+      "expected_pages": [29],
+      "reference_answer": "KVM requires CPU virtualization extensions (VT-x / AMD-V) and turns Linux into a Type 1 hypervisor."
+    },
+    {
+      "id": "en_02",
+      "category": "containers",
+      "language": "en",
+      "answerable": true,
+      "question": "What is the role of Linux cgroups in containerization and which kernel version introduced cgroups v2 unified hierarchy?",
+      "expected_pages": [76],
+      "reference_answer": "Control groups (cgroups) provide hierarchical resource limitation in the Linux kernel, and cgroups v2 introduced a unified hierarchy starting with Linux 4.5+."
+    },
+    {
+      "id": "en_03",
+      "category": "migration",
+      "language": "en",
+      "answerable": true,
+      "question": "How does live migration help with fault tolerance and planned maintenance?",
+      "expected_pages": [118],
+      "reference_answer": "Live migration (such as vMotion) transparently moves VMs to another physical host or site so planned maintenance or host failures do not cause service downtime."
+    },
+    {
+      "id": "en_04",
+      "category": "cloud",
+      "language": "en",
+      "answerable": true,
+      "question": "What are the main public cloud providers listed in the course?",
+      "expected_pages": [157],
+      "reference_answer": "The main public cloud providers listed are Alibaba Cloud, Microsoft Azure, Google Cloud, Amazon Web Services (AWS), and IBM Cloud."
+    },
+    {
+      "id": "en_05",
+      "category": "cloud",
+      "language": "en",
+      "answerable": true,
+      "question": "In the SaaS model, who manages software updates and maintenance?",
+      "expected_pages": [169],
+      "reference_answer": "In SaaS, the cloud provider supplies and manages the complete application, including software updates, patches, and maintenance, so the user does not have to handle them."
+    },
+    {
+      "id": "oos_01",
+      "category": "out_of_scope",
+      "language": "fr",
+      "answerable": false,
+      "question": "Quel est le tarif exact par heure d'une instance GPU NVIDIA H100 sur AWS en 2026 ?",
+      "expected_pages": [],
+      "reference_answer": "Information non présente dans le cours."
+    },
+    {
+      "id": "oos_02",
+      "category": "out_of_scope",
+      "language": "fr",
+      "answerable": false,
+      "question": "Comment configurer un pipeline CI/CD avec GitHub Actions pour déployer une application Django ?",
+      "expected_pages": [],
+      "reference_answer": "Information non présente dans le cours."
+    },
+    {
+      "id": "oos_03",
+      "category": "out_of_scope",
+      "language": "fr",
+      "answerable": false,
+      "question": "Quelle est la formule mathématique de la rétropropagation du gradient dans un réseau de neurones ?",
+      "expected_pages": [],
+      "reference_answer": "Information non présente dans le cours."
+    },
+    {
+      "id": "oos_04",
+      "category": "out_of_scope",
+      "language": "en",
+      "answerable": false,
+      "question": "How do you write a Helm chart values.yaml file for an Apache Kafka cluster?",
+      "expected_pages": [],
+      "reference_answer": "Information not present in the course."
+    },
+    {
+      "id": "oos_05",
+      "category": "out_of_scope",
+      "language": "en",
+      "answerable": false,
+      "question": "What is the default timeout limit for AWS Lambda functions?",
+      "expected_pages": [],
+      "reference_answer": "Information not present in the course."
+    }
+  ]
+}

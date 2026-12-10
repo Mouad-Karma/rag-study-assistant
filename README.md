@@ -40,7 +40,14 @@ rag-study-assistant/
 │   ├── dep_index.py                 # index_chunks(chunks, metadatas, collection, model)
 │   ├── retrieve_chunks.py           # retrieve_chunks(question, collection, model, n_results=5)
 │   ├── build_promt.py               # build_prompt(question, chunks, metadatas)
-│   └── generate_response.py         # generate_answer(prompt, groq_client)
+│   ├── generate_response.py         # generate_answer(prompt, groq_client)
+│   └── generate_quiz.py             # generate_quiz(topic, chunks, metadatas, groq_client)
+├── eval/
+│   ├── dataset.json                 # 25 golden test cases (15 FR, 5 EN, 5 out-of-scope)
+│   ├── metrics.py                   # Hit@k, Recall@k, MRR, NDCG@k, citation & judge helpers
+│   └── run_eval.py                  # offline retrieval eval, config sweep & LLM-as-a-judge
+├── tests/
+│   └── test_eval_metrics.py         # unit tests for evaluation metrics
 ├── vectorstore/                # ChromaDB persistent storage (gitignored)
 ├── .env                        # GROQ_API_KEY (gitignored)
 ├── .gitignore
@@ -97,6 +104,40 @@ This deletes the `mon_cours` ChromaDB collection. The app will recreate an empty
 
 **Tip:** if you experiment in the notebook, consider using a separate collection name there (e.g. `mon_cours_test`) so notebook experiments never pollute the collection the Streamlit app uses.
 
+## Evaluation
+
+The project includes a reproducible evaluation harness in `eval/` built around a 25-question golden dataset (`eval/dataset.json`) grounded in `data/cloud_course.pdf` (197 pages): 15 French questions, 5 English cross-lingual questions, and 5 out-of-scope questions to test the anti-hallucination guardrail. It uses an ephemeral in-memory ChromaDB instance so it never modifies `vectorstore/`.
+
+### Running the evaluation
+
+```bash
+# Offline retrieval evaluation (no API calls, ~20s)
+python eval/run_eval.py
+
+# Compare chunking / top-k configurations side by side
+python eval/run_eval.py --compare
+
+# Full end-to-end evaluation (retrieval + Groq generation + LLM-as-a-judge + abstention)
+python eval/run_eval.py --with-generation
+
+# Run unit tests for evaluation metrics
+python -m unittest discover -s tests -v
+```
+
+### Baseline retrieval benchmark (`all-MiniLM-L6-v2` on `cloud_course.pdf`)
+
+| Config | Chunks | Hit@1 | Hit@3 | Hit@5 | MRR | NDCG@5 | Latency (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| baseline (`500/50`, `k=5`) | 270 | 55.00% | 70.00% | 75.00% | 0.6183 | 0.6509 | 11.0 |
+| larger chunks (`1000/150`, `k=5`) | 191 | 55.00% | 65.00% | 75.00% | 0.6167 | 0.6496 | 11.0 |
+| small chunks (`300/50`, `k=5`) | 404 | 60.00% | 75.00% | 80.00% | 0.6708 | 0.7031 | 12.3 |
+| baseline `top_k=10` (`500/50`, `k=10`) | 270 | 55.00% | 70.00% | 75.00% | 0.6350 | 0.6509 | 11.3 |
+
+**Key findings from the baseline run:**
+- **Language gap**: English queries achieve `100% Hit@5 (MRR 1.00)`, whereas French queries score `66.67% Hit@5 (MRR 0.4911)` because `all-MiniLM-L6-v2` is English-centric.
+- **Chunk granularity**: Smaller chunks (`300/50`) improve `Hit@5` from `75% → 80%` and `MRR` from `0.6183 → 0.6708` on slide-style PDFs.
+- **Failure modes**: Missed French queries highlight two concrete next improvements — switching to a multilingual embedding model and adding hybrid search (BM25 + dense) with reranking.
+
 ## Known limitations
 
 - Retrieval quality depends on chunk boundaries — a chunk that's cut mid-definition can occasionally cause the assistant to miss information that technically exists in the document. Increasing `n_results` in `retrieve_chunks` helps but doesn't fully solve this.
@@ -105,8 +146,9 @@ This deletes the `mon_cours` ChromaDB collection. The app will recreate an empty
 
 ## Roadmap
 
-- [ ] Retrieval evaluation (e.g. with Ragas)
-- [ ] Quiz generation from indexed content
+- [x] Retrieval & RAG evaluation harness (`eval/` with Hit@k, Recall@k, MRR, NDCG@k, and LLM-as-a-judge)
+- [x] Quiz generation from indexed content
+- [ ] Hybrid search (BM25 + dense) + cross-encoder reranking & multilingual embeddings
 - [ ] Agentic version with LangGraph (RAG v2)
 - [ ] MLflow integration for experiment tracking
 - [ ] Optional Docker packaging
